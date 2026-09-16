@@ -32,6 +32,9 @@ With Android SMS permission, the app accesses incoming SMS messages and sender n
 Recipient email addresses, SMTP server details and credentials, filters, appearance preferences, and local activity records are stored on your device for the app's features. We do not operate a central SMS forwarding server.
 </p>
 <p>
+When a qualifying message is waiting to be emailed, the app may temporarily keep its sender, message content, original received time, and delivery status in encrypted storage on your device. Android can then retry temporary connection failures after connectivity returns. The pending copy is removed after successful delivery or a final failure; a final failed item can be queued again only when you choose Retry now. Only a random work identifier, not message content, is provided to Android's background-work scheduler.
+</p>
+<p>
 When you enable forwarding or send a test email, the app sends the information needed to deliver that email through your chosen SMTP provider to your configured recipients. This can include message content, sender information, recipient addresses, and authentication details needed by the provider. Your email provider and recipient mail systems handle that information under their own policies. Turning off optional reporting does not stop email forwarding.
 </p>
 
@@ -67,7 +70,7 @@ When enabled, Google Analytics for Firebase receives app activity and technical 
 
 <h2>Retention and Deletion</h2>
 <ul>
-<li><strong>On your device:</strong> settings and local records remain until removed through the app or Android's app-storage controls, or until the app is uninstalled. Clearing storage or uninstalling also removes your saved setup. It does not recall delivered emails or erase data already received by providers.</li>
+<li><strong>On your device:</strong> settings and completed local records remain until removed through the app or Android's app-storage controls, or until the app is uninstalled. Pending delivery data is removed after successful delivery or final failure. Clearing storage or uninstalling also removes your saved setup and pending deliveries. It does not recall delivered emails or erase data already received by providers.</li>
 <li><strong>Analytics:</strong> our configured event-level retention is 2 months and user-level retention is 14 months. New activity resets the user-data retention period. These controls do not apply to most standard aggregated reports, which can remain available longer.</li>
 <li><strong>Crashlytics:</strong> Google states that crash traces and associated identifiers are kept for 90 days before removal from live and backup systems begins.</li>
 <li><strong>Email:</strong> forwarded messages follow your email providers' retention policies. Support correspondence is retained as needed to address the request and meet applicable obligations.</li>
