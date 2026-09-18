@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "sms-to-email-plus"
+  },
+  "targets": {
+    "sms-to-email-plus": {
+      "hosting": {
+        "public-app": [
+          "sms-to-email-plus-app"
+        ]
+      }
+    }
+  }
+}
